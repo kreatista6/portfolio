@@ -39,3 +39,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# scratch / tooling (not part of the portfolio)
+/design.md
+/portfolio-content-filled.md
+/portfolio-questions.md
+/.agents/
+/.skills.json
+/.mcp.json
+/skills-lock.json
+
+# reference template (unused)
+/manus/

@@ -91,6 +91,15 @@ export const hallOfFame: HallOfFameEntry[] = [
   { name: "New Zealand Govt", detail: "Government web service" },
 ];
 
+export const hallOfFameLogos: string[] = [
+  "/images/halloffame/google.jpg",
+  "/images/halloffame/dsci.jpg",
+  "/images/halloffame/australia.png",
+  "/images/halloffame/porsche.jpg",
+  "/images/halloffame/singapore.png",
+  "/images/halloffame/nebraska.png",
+];
+
 export type ActivityType = "HACK" | "CTF" | "CONF" | "WORK";
 
 export interface ActivityEntry {
@@ -257,6 +266,7 @@ export interface CertificateRecord {
   name: string;
   issuer: string;
   date: string;
+  image?: string;
   badge?: string;
   credentialId?: string;
   verifyUrl?: string;
@@ -266,38 +276,29 @@ export const certificates: CertificateRecord[] = [
   {
     id: "icca",
     name: "INE Certified Cloud Associate (ICCA)",
-    issuer: "INE • International Cyber Certified Associate",
+    issuer: "INE — Cloud Associate",
     date: "2024",
-    badge: "☁️",
-    credentialId: "INE-ICCA-2024",
-    verifyUrl: "https://www.ine.com",
+    image: "/images/icca cloud.png",
+    verifyUrl:
+      "https://certs.ine.com/5c06c50e-fba0-40f3-a4c3-89d22f2a1185#acc.xMwCRhek",
   },
   {
     id: "ejpt",
     name: "eJPTv2 — Junior Penetration Tester",
-    issuer: "eLearnSecurity / INE Security",
+    issuer: "INE Security — Offensive",
     date: "2024",
-    badge: "🛡️",
-    credentialId: "eJPT-2024",
-    verifyUrl: "https://security.ine.com/certifications/ejpt-certification/",
+    image: "/images/ejpt.png",
+    verifyUrl:
+      "https://certs.ine.com/fb693819-796e-4406-a379-5be9f2fc1454#acc.X0Sa4fJj",
   },
   {
     id: "az500",
-    name: "AZ-500 — Azure Security Engineer Associate",
-    issuer: "Microsoft Learn",
+    name: "AZ-500 — Azure Security Engineer",
+    issuer: "Microsoft Learn — Azure",
     date: "2024",
-    badge: "🔐",
-    credentialId: "AZ-500-2024",
-    verifyUrl: "https://learn.microsoft.com/certifications/azure-security-engineer/",
-  },
-  {
-    id: "msrc",
-    name: "MSRC Hall of Fame — CVE-2026-54107",
-    issuer: "Microsoft Security Response Center",
-    date: "2026",
-    badge: "⚔️",
-    credentialId: "CVE-2026-54107",
-    verifyUrl: "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-54107",
+    image: "/images/azure.png",
+    verifyUrl:
+      "https://learn.microsoft.com/api/credentials/share/en-us/Praveenchoudhary-9623/CBFB20ED7EEE7B72?sharingId=8A61055D8CD6B234",
   },
 ];
 

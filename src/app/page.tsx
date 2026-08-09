@@ -1,5 +1,3 @@
-"use client";
-
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import Achievements from "@/components/Achievements";
@@ -8,19 +6,31 @@ import Experience from "@/components/Experience";
 import CertificatesSection from "@/components/CertificatesSection";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import { certificates } from "@/data/content";
+import TargetCursor from "@/components/TargetCursor";
+import { getContent } from "@/lib/content";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const content = await getContent();
+
   return (
     <main className="min-h-screen bg-background text-foreground">
+      <TargetCursor
+        spinDuration={2}
+        hideDefaultCursor={true}
+        parallaxOn={true}
+        cursorColor="#ffffff"
+        cursorColorOnTarget="#00e639"
+      />
       <Navigation />
-      <Hero />
+      <Hero hero={content.hero} />
       <Achievements />
-      <Skills />
-      <Experience />
-      <CertificatesSection certificates={certificates} />
-      <Contact />
-      <Footer />
+      <Skills skillsData={content.skills} />
+      <Experience experienceData={content.experience} />
+      <CertificatesSection certificates={content.certificates} />
+      <Contact contact={content.contact} />
+      <Footer contact={content.contact} />
     </main>
   );
 }

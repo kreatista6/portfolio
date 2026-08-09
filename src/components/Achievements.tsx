@@ -2,19 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import WaveDivider from "@/components/WaveDivider";
-import { featuredResearch, hallOfFame } from "@/data/content";
-
-const hofLogos: Record<string, string> = {
-  "Microsoft (MSRC)": "🔵",
-  Google: "🔴",
-  Meta: "👥",
-  Cloudflare: "☁️",
-  "DSCI": "🛡️",
-  Flipkart: "📦",
-  HappyNumbers: "😊",
-  "Australian Govt": "🇦🇺",
-  "New Zealand Govt": "🇳🇿",
-};
+import { featuredResearch, hallOfFameLogos } from "@/data/content";
 
 export default function Achievements() {
   const [isVisible, setIsVisible] = useState(false);
@@ -132,31 +120,51 @@ export default function Achievements() {
             </div>
           </div>
 
-          {/* Hall of Fame — plain list, single rule, no card */}
+          {/* Hall of Fame — editorial marquee of organization images */}
           <div
             className={`mt-28 md:mt-40 transition-all duration-700 delay-200 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
             }`}
           >
             <div className="border-t border-foreground/15 pt-8">
-              <p className="text-code tracking-[0.2em] text-foreground/50 uppercase mb-12">
-                Hall of Fame — {hallOfFame.length} organizations
-              </p>
-              <div className="flex flex-wrap gap-x-14 gap-y-8">
-                {hallOfFame.map((org) => (
-                  <div
-                    key={org.name}
-                    className="flex items-center gap-3 group cursor-pointer"
-                  >
-                    <span className="text-2xl group-hover:scale-110 transition-transform">
-                      {hofLogos[org.name] ?? "🛡️"}
-                    </span>
-                    <span className="text-body text-foreground/80 group-hover:text-primary transition-colors">
-                      {org.name}
-                    </span>
-                  </div>
-                ))}
+              <div className="flex items-baseline justify-between gap-6 mb-14">
+                <p className="text-code tracking-[0.2em] text-foreground/50 uppercase">
+                  Hall of Fame — acknowledged by
+                </p>
+                <p className="text-code text-foreground/35 hidden sm:block">
+                  {String(hallOfFameLogos.length).padStart(2, "0")} organizations
+                </p>
               </div>
+
+              {/* Marquee — images only, consistent size, edge-faded */}
+              <div className="relative">
+                <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+                  <div className="flex items-center gap-12 md:gap-16 animate-marquee hover:[animation-play-state:paused] w-max py-6">
+                    {[...hallOfFameLogos, ...hallOfFameLogos].map((src, i) => (
+                      <div
+                        key={i}
+                        className="cursor-target shrink-0 h-24 md:h-28 w-40 md:w-52 flex items-center justify-center border border-foreground/10 rounded-[4px] bg-secondary/60 px-4 hover:border-primary/40 transition-colors duration-300"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={src}
+                          alt=""
+                          aria-hidden="true"
+                          className="h-full w-full object-contain opacity-60 grayscale transition-all duration-500 hover:opacity-100 hover:grayscale-0"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="sr-only">
+              <ul>
+                {hallOfFameLogos.map((src, i) => (
+                  <li key={i}>{src}</li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

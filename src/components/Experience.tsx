@@ -2,9 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import WaveDivider from "@/components/WaveDivider";
-import { experience } from "@/data/content";
+import { experience, type ExperienceEntry } from "@/data/content";
 
-export default function Experience() {
+export default function Experience({
+  experienceData = experience,
+}: {
+  experienceData?: ExperienceEntry[];
+}) {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -54,7 +58,7 @@ export default function Experience() {
             {/* Left rail — sticky anchor stat + note */}
             <div className="lg:sticky lg:top-28 self-start">
               <div className="text-[clamp(5rem,13vw,9rem)] font-bold leading-[0.9] tracking-tighter text-primary lg:-ml-2">
-                3
+                {experienceData.length}
                 <span className="text-foreground/40">+</span>
               </div>
               <p className="mt-4 text-code tracking-[0.2em] text-foreground/50 uppercase">
@@ -73,11 +77,11 @@ export default function Experience() {
 
             {/* Right rail — timeline records separated by hairline rules */}
             <div>
-              {experience.map((exp, idx) => (
+              {experienceData.map((exp, idx) => (
                 <div
                   key={exp.org + exp.dateRange}
                   className={`border-t border-foreground/10 pt-8 pb-8 group transition-all duration-700 ${
-                    idx === experience.length - 1 ? "" : "border-b"
+                    idx === experienceData.length - 1 ? "" : "border-b"
                   } ${
                     isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
                   }`}

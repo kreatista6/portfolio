@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import WaveDivider from "@/components/WaveDivider";
-import { skills } from "@/data/content";
+import { skills, type SkillCategory } from "@/data/content";
 
 const titleMap: Record<string, string> = {
   Offensive: "OFFENSIVE SECURITY",
@@ -11,7 +11,11 @@ const titleMap: Record<string, string> = {
   "Cloud & Infra": "CLOUD & INFRASTRUCTURE",
 };
 
-export default function Skills() {
+export default function Skills({
+  skillsData = skills,
+}: {
+  skillsData?: SkillCategory[];
+}) {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -33,7 +37,7 @@ export default function Skills() {
     return () => observer.disconnect();
   }, []);
 
-  const totalSkills = skills.reduce((acc, cur) => acc + cur.skills.length, 0);
+  const totalSkills = skillsData.reduce((acc, cur) => acc + cur.skills.length, 0);
 
   return (
     <>
@@ -84,13 +88,13 @@ export default function Skills() {
 
             {/* Right rail — skill records separated by hairline rules */}
             <div>
-              {skills.map((category, idx) => {
+              {skillsData.map((category, idx) => {
                 const title = titleMap[category.category] ?? category.category;
                 return (
                   <div
                     key={category.category}
                     className={`border-t border-foreground/10 pt-8 pb-8 group transition-all duration-700 ${
-                      idx === skills.length - 1 ? "" : "border-b"
+                      idx === skillsData.length - 1 ? "" : "border-b"
                     } ${
                       isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
                     }`}

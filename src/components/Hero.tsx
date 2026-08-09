@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { heroContent } from "@/data/content";
+import { heroContent, type HeroContent } from "@/data/content";
 
-export default function Hero() {
+export default function Hero({ hero = heroContent }: { hero?: HeroContent }) {
   const [offsetY, setOffsetY] = useState(0);
   const [zoom, setZoom] = useState(0.85);
 
@@ -57,14 +57,14 @@ export default function Hero() {
             className="text-code text-primary font-bold tracking-widest uppercase animate-fade-in stagger-1"
             style={{ animationFillMode: "both" }}
           >
-            &gt; SECURITY RESEARCHER
+            &gt; {hero.title}
           </div>
 
           <h1
             className="text-display-lg font-bold text-foreground animate-slide-up stagger-2"
             style={{ animationFillMode: "both" }}
           >
-            {heroContent.name}
+            {hero.name}
           </h1>
 
           <div
@@ -76,10 +76,7 @@ export default function Hero() {
             className="text-body text-foreground/80 max-w-2xl leading-relaxed animate-slide-up stagger-4"
             style={{ animationFillMode: "both" }}
           >
-            Independent security researcher specializing in kernel-level
-            vulnerabilities, advanced persistent threat analysis, and zero-day
-            exploit development. Disclosed to 30+ organizations. Microsoft MSRC
-            Hall of Fame.
+            {hero.tagline}
           </p>
 
           <div
@@ -88,13 +85,13 @@ export default function Hero() {
           >
             <a
               href="#achievements"
-              className="px-8 py-3 bg-primary text-black font-bold rounded-sm hover:shadow-lg hover:shadow-primary/50 transition-all duration-200 hover:scale-105 text-center"
+              className="cursor-target px-8 py-3 bg-primary text-black font-bold rounded-sm hover:shadow-lg hover:shadow-primary/50 transition-all duration-200 hover:scale-105 text-center"
             >
               VIEW ACHIEVEMENTS
             </a>
             <a
               href="#contact"
-              className="px-8 py-3 border-2 border-primary text-primary font-bold rounded-sm hover:bg-primary/10 transition-all duration-200 text-center"
+              className="cursor-target px-8 py-3 border-2 border-primary text-primary font-bold rounded-sm hover:bg-primary/10 transition-all duration-200 text-center"
             >
               GET IN TOUCH
             </a>

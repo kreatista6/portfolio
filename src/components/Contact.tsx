@@ -2,9 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import WaveDivider from "@/components/WaveDivider";
-import { contact } from "@/data/content";
+import TiltedCard from "@/components/TiltedCard";
+import { contact as defaultContact, type ContactContent } from "@/data/content";
 
-export default function Contact() {
+export default function Contact({
+  contact = defaultContact,
+}: {
+  contact?: ContactContent;
+}) {
   const [run, setRun] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -57,6 +62,7 @@ export default function Contact() {
               run ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
             }`}
           >
+            <div className="flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-16">
             <div className="relative w-full max-w-3xl mx-auto border border-foreground/15 rounded-lg bg-[#0c0e12] shadow-2xl shadow-black/40 overflow-hidden">
               {/* Window chrome */}
               <div className="flex items-center gap-2 px-4 py-3 border-b border-foreground/10">
@@ -146,6 +152,24 @@ export default function Contact() {
                   <span className="ml-2 inline-block w-2 h-4 bg-blue-400 align-text-bottom animate-blink" />
                 </div>
               </div>
+            </div>
+
+            {/* Hover tilt — the man himself */}
+            <div className="shrink-0 hidden md:block cursor-target">
+              <TiltedCard
+                imageSrc="/images/pravin.jpeg"
+                altText="Praveen Choudhary"
+                captionText="Praveen Choudhary"
+                containerHeight="420px"
+                containerWidth="300px"
+                imageHeight="400px"
+                imageWidth="240px"
+                rotateAmplitude={12}
+                scaleOnHover={1.1}
+                showMobileWarning={false}
+                showTooltip={true}
+              />
+            </div>
             </div>
           </div>
         </div>

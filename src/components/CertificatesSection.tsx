@@ -11,6 +11,7 @@ export interface Certificate {
   name: string;
   issuer: string;
   date: string;
+  image?: string;
   badge?: string | ReactNode;
   credentialId?: string;
   verifyUrl?: string;
@@ -21,14 +22,12 @@ type Direction = "top" | "bottom" | "left" | "right" | "tl" | "tr" | "bl" | "br"
 interface CertificatesSectionProps {
   certificates: Certificate[];
   title?: string;
-  subtitle?: string;
   marker?: string;
 }
 
 export default function CertificatesSection({
   certificates,
   title = "CERTIFICATIONS",
-  subtitle = "Credentials earned across offensive, defensive, and cloud security",
   marker = "( 04 )",
 }: CertificatesSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -147,65 +146,87 @@ export default function CertificatesSection({
       aria-label={title}
     >
       <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-12">
-        {/* Section marker */}
-        <div className="border-t border-foreground/15 pt-6 flex flex-col md:flex-row md:items-baseline md:justify-between gap-4">
+        {/* Section marker + intro */}
+        <div className="border-t border-foreground/15 pt-6 flex flex-col md:flex-row md:items-baseline md:justify-between gap-6">
           <p className="text-code tracking-[0.2em] text-foreground/50">
             {marker}
           </p>
-          <div className="md:text-right">
+          <div className="md:text-right md:max-w-xl">
             <h2 className="text-section-title font-bold text-foreground tracking-tight">
               {title}
             </h2>
-            <p className="mt-2 text-body text-foreground/60">{subtitle}</p>
+            <p className="mt-3 text-body text-foreground/60 leading-relaxed">
+              Credentials that back the craft — each one independently verifiable
+              at the source. Click through to confirm them directly.
+            </p>
           </div>
         </div>
 
-        {/* Final grid position — cards settle here */}
-        <div className="mt-16 md:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {certificates.map((cert) => (
-            <article
+        {/* Clickable certificate cards */}
+        <div className="mt-16 md:mt-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {certificates.map((cert, idx) => (
+            <a
               key={cert.id}
               data-cert-card
-              className="group flex flex-col justify-between gap-6 border border-foreground/10 rounded-[4px] bg-[#0d0f14] p-6 transition-colors duration-300 hover:border-primary/40 hover:-translate-y-1"
+              href={cert.verifyUrl ?? "#"}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Verify ${cert.name}`}
+              className="cursor-target group flex flex-col border border-foreground/10 rounded-[4px] bg-[#0d0f14] overflow-hidden transition-colors duration-300 hover:border-primary/40 hover:-translate-y-1"
             >
-              <div>
-                {/* Badge / logo */}
-                <div className="flex items-start justify-between mb-8">
+              {/* Certificate image — large, full-width banner */}
+              {cert.image ? (
+                <div className="relative w-full aspect-[4/3] bg-foreground/5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={cert.image}
+                    alt={`${cert.name} certificate`}
+                    className="w-full h-full object-cover"
+                  />
+                  <span className="absolute top-4 left-4 text-code text-foreground/80 bg-background/80 backdrop-blur-sm px-2 py-1 rounded-[2px]">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                </div>
+              ) : (
+                <div className="flex items-center justify-between px-6 pt-6">
+                  <span className="text-code text-foreground/35">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
                   {cert.badge ? (
-                    <span className="text-3xl leading-none">{cert.badge}</span>
+                    <span className="text-3xl leading-none" aria-hidden>
+                      {cert.badge}
+                    </span>
                   ) : (
                     <span className="w-9 h-9 inline-flex items-center justify-center border border-primary/30 text-primary text-code font-bold">
                       ✦
                     </span>
                   )}
-                  {cert.verifyUrl && (
-                    <a
-                      href={cert.verifyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-code text-foreground/40 hover:text-primary transition-colors"
-                      aria-label={`Verify ${cert.name}`}
-                    >
-                      ⇗
-                    </a>
-                  )}
+                </div>
+              )}
+
+              <div className="flex flex-col flex-1 gap-8 p-6">
+                <div>
+                  <h3 className="text-body font-semibold text-foreground leading-snug group-hover:text-primary transition-colors">
+                    {cert.name}
+                  </h3>
+                  <p className="mt-1 text-code text-foreground/55">
+                    {cert.issuer}
+                  </p>
                 </div>
 
-                <h3 className="text-body font-semibold text-foreground leading-snug">
-                  {cert.name}
-                </h3>
-                <p className="mt-1 text-code text-foreground/55">{cert.issuer}</p>
-              </div>
-
-              <div className="flex items-center justify-between border-t border-foreground/10 pt-4">
-                <span className="text-code text-foreground/45">{cert.date}</span>
-                {cert.credentialId && (
-                  <span className="font-mono text-[11px] tracking-wider text-foreground/35">
-                    ID {cert.credentialId}
+                <div className="flex items-center justify-between border-t border-foreground/10 pt-4 mt-auto">
+                  <span className="text-code text-foreground/45">
+                    {cert.date}
                   </span>
-                )}
+                  <span className="text-code text-foreground/35 inline-flex items-center gap-1.5 group-hover:text-primary transition-colors">
+                    Verify
+                    <span className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      ⇗
+                    </span>
+                  </span>
+                </div>
               </div>
-            </article>
+            </a>
           ))}
         </div>
       </div>

@@ -2,9 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import WaveDivider from "@/components/WaveDivider";
-import { featuredResearch, hallOfFameLogos } from "@/data/content";
+import { hallOfFameLogos, type CveEntry } from "@/data/content";
+import CveArchive from "@/components/CveArchive";
 
-export default function Achievements() {
+export default function Achievements({
+  cve,
+  archive = [],
+}: {
+  cve?: CveEntry;
+  archive?: CveEntry[];
+}) {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -37,7 +44,7 @@ export default function Achievements() {
         <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-12">
           {/* Section marker */}
           <div className="border-t border-foreground/15 pt-6 flex flex-col md:flex-row md:items-baseline md:justify-between gap-4">
-            <p className="text-code tracking-[0.2em] text-foreground/50">
+            <p className="text-label text-foreground/50">
               ( 01 )
             </p>
             <h2 className="text-section-title font-bold text-foreground tracking-tight">
@@ -47,43 +54,46 @@ export default function Achievements() {
 
           {/* Asymmetric grid: wide CVE record + narrow stats */}
           <div
+            id="cves"
             className={`mt-16 md:mt-28 grid lg:grid-cols-[1.4fr_1fr] gap-16 md:gap-24 transition-all duration-700 delay-100 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
             }`}
           >
             {/* CVE pull-quote */}
-            <div>
-              <div className="flex items-center gap-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                <p className="text-code font-semibold tracking-[0.25em] text-foreground/60 uppercase">
-                  Critical advisory
+            {cve && (
+              <div>
+                <div className="flex items-center gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                  <p className="text-label text-foreground/60">
+                    {cve.severity} advisory
+                  </p>
+                </div>
+
+                <h3 className="mt-10 font-bold text-foreground leading-[0.9] tracking-tighter text-[clamp(2rem,5vw,4.5rem)] lg:-ml-2">
+                  {cve.cveId}
+                </h3>
+
+                <div className="mt-12 h-px w-28 bg-foreground/15" />
+
+                <p className="mt-10 text-body text-foreground/70 max-w-xl leading-relaxed">
+                  {cve.summary || cve.title}
                 </p>
+
+                {cve.advisoryUrl && (
+                  <a
+                    href={cve.advisoryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-12 inline-flex items-baseline gap-3 text-label text-foreground/80 hover:text-primary transition-colors group"
+                  >
+                    VIEW DISCLOSURE REPORT
+                    <span className="group-hover:translate-x-1 transition-transform">
+                      →
+                    </span>
+                  </a>
+                )}
               </div>
-
-              <h3 className="mt-10 font-bold text-foreground leading-[0.85] tracking-tighter text-[clamp(3.5rem,11vw,7.5rem)] lg:-ml-2">
-                {featuredResearch.cveId}
-              </h3>
-
-              <div className="mt-12 h-px w-28 bg-foreground/15" />
-
-              <p className="mt-10 text-body text-foreground/70 max-w-xl leading-relaxed">
-                Use-After-Free vulnerability in win32kfull.sys, bypassing ASLR
-                and DEP protections. Awarded highest bounty tier by Microsoft
-                MSRC Windows Insider Preview Bounty program.
-              </p>
-
-              <a
-                href={featuredResearch.advisoryUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-12 inline-flex items-baseline gap-3 text-code font-semibold text-foreground/80 hover:text-primary transition-colors group"
-              >
-                VIEW DISCLOSURE REPORT
-                <span className="group-hover:translate-x-1 transition-transform">
-                  →
-                </span>
-              </a>
-            </div>
+            )}
 
             {/* Narrow stats column */}
             <div className="flex flex-col justify-end">
@@ -92,7 +102,7 @@ export default function Achievements() {
                 30
                 <span className="text-foreground/40">+</span>
               </div>
-              <p className="mt-4 text-code tracking-[0.2em] text-foreground/50 uppercase text-right">
+              <p className="mt-4 text-label text-foreground/50 text-right">
                 Organizations disclosed
               </p>
 
@@ -120,6 +130,8 @@ export default function Achievements() {
             </div>
           </div>
 
+          <CveArchive cves={archive} />
+
           {/* Hall of Fame — editorial marquee of organization images */}
           <div
             className={`mt-28 md:mt-40 transition-all duration-700 delay-200 ${
@@ -128,10 +140,10 @@ export default function Achievements() {
           >
             <div className="border-t border-foreground/15 pt-8">
               <div className="flex items-baseline justify-between gap-6 mb-14">
-                <p className="text-code tracking-[0.2em] text-foreground/50 uppercase">
+                <p className="text-label text-foreground/50">
                   Hall of Fame — acknowledged by
                 </p>
-                <p className="text-code text-foreground/35 hidden sm:block">
+                <p className="text-label text-foreground/35 hidden sm:block">
                   {String(hallOfFameLogos.length).padStart(2, "0")} organizations
                 </p>
               </div>

@@ -161,6 +161,10 @@
   .text-code {
     @apply font-mono text-sm tracking-wider;
   }
+  .text-label {
+    @apply font-sans text-xs font-medium uppercase;
+    letter-spacing: 0.08em;
+  }
 
   .glow-green {
     box-shadow: 0 0 20px rgba(0, 230, 57, 0.4), 0 0 40px rgba(0, 230, 57, 0.2);

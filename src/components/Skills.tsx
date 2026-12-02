@@ -50,7 +50,7 @@ export default function Skills({
         <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-12">
           {/* Section marker */}
           <div className="border-t border-foreground/15 pt-6 flex flex-col md:flex-row md:items-baseline md:justify-between gap-4">
-            <p className="text-code tracking-[0.2em] text-foreground/50">
+            <p className="text-label text-foreground/50">
               ( 02 )
             </p>
             <h2 className="text-section-title font-bold text-foreground tracking-tight">
@@ -70,7 +70,7 @@ export default function Skills({
                 {totalSkills}
                 <span className="text-foreground/40">+</span>
               </div>
-              <p className="mt-4 text-code tracking-[0.2em] text-foreground/50 uppercase">
+              <p className="mt-4 text-label text-foreground/50">
                 Techniques &amp; tools
                 <br />
                 across four disciplines
@@ -106,7 +106,7 @@ export default function Skills({
                       <span className="text-code text-foreground/40">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
-                      <h3 className="text-code font-bold text-foreground tracking-[0.2em] uppercase group-hover:text-primary transition-colors">
+                      <h3 className="text-label text-foreground group-hover:text-primary transition-colors">
                         {title}
                       </h3>
                     </div>

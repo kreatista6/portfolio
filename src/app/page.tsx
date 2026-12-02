@@ -8,11 +8,14 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import TargetCursor from "@/components/TargetCursor";
 import { getContent } from "@/lib/content";
+import { getCves, pickFeatured } from "@/lib/cves";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const content = await getContent();
+  const [content, cves] = await Promise.all([getContent(), getCves()]);
+  const featuredCve = pickFeatured(cves);
+  const archiveCves = cves.filter((cve) => cve !== featuredCve);
 
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -25,7 +28,7 @@ export default async function Home() {
       />
       <Navigation />
       <Hero hero={content.hero} />
-      <Achievements />
+      <Achievements cve={featuredCve} archive={archiveCves} />
       <Skills skillsData={content.skills} />
       <Experience experienceData={content.experience} />
       <CertificatesSection certificates={content.certificates} />

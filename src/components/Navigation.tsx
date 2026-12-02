@@ -17,6 +17,7 @@ export default function Navigation() {
   const navItems = [
     { label: "ABOUT", href: "#about" },
     { label: "ACHIEVEMENTS", href: "#achievements" },
+    { label: "CVES", href: "#cves" },
     { label: "SKILLS", href: "#skills" },
     { label: "EXPERIENCE", href: "#experience" },
     { label: "CONTACT", href: "#contact" },
@@ -49,7 +50,7 @@ export default function Navigation() {
             <a
               key={item.label}
               href={item.href}
-              className="cursor-target text-code text-foreground/70 hover:text-primary transition-colors duration-200 hover:underline underline-offset-4"
+              className="cursor-target text-label text-foreground/70 hover:text-primary transition-colors duration-200 hover:underline underline-offset-4"
             >
               {item.label}
             </a>
@@ -58,7 +59,7 @@ export default function Navigation() {
 
         <a
           href="#contact"
-          className="cursor-target text-code px-4 py-2 bg-primary text-black font-semibold rounded-sm hover:shadow-lg hover:shadow-primary/50 transition-all duration-200 hover:scale-105"
+          className="cursor-target text-label text-sm px-4 py-2 bg-primary text-black font-semibold rounded-sm hover:shadow-lg hover:shadow-primary/50 transition-all duration-200 hover:scale-105"
         >
           GET IN TOUCH
         </a>

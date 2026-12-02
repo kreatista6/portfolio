@@ -54,7 +54,7 @@ export default function Hero({ hero = heroContent }: { hero?: HeroContent }) {
       <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-12 w-full">
         <div className="space-y-6">
           <div
-            className="text-code text-primary font-bold tracking-widest uppercase animate-fade-in stagger-1"
+            className="text-label text-primary animate-fade-in stagger-1"
             style={{ animationFillMode: "both" }}
           >
             &gt; {hero.title}

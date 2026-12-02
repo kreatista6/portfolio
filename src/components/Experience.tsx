@@ -41,7 +41,7 @@ export default function Experience({
         <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-12">
           {/* Section marker */}
           <div className="border-t border-foreground/15 pt-6 flex flex-col md:flex-row md:items-baseline md:justify-between gap-4">
-            <p className="text-code tracking-[0.2em] text-foreground/50">
+            <p className="text-label text-foreground/50">
               ( 03 )
             </p>
             <h2 className="text-section-title font-bold text-foreground tracking-tight">
@@ -61,7 +61,7 @@ export default function Experience({
                 {experienceData.length}
                 <span className="text-foreground/40">+</span>
               </div>
-              <p className="mt-4 text-code tracking-[0.2em] text-foreground/50 uppercase">
+              <p className="mt-4 text-label text-foreground/50">
                 Roles across research,
                 <br />
                 forensics &amp; coordination

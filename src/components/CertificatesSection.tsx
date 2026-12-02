@@ -142,13 +142,13 @@ export default function CertificatesSection({
     <section
       id="certifications"
       ref={sectionRef}
-      className="relative w-full py-24 md:py-40 bg-background"
+      className="relative w-full py-24 md:py-40 bg-background overflow-hidden"
       aria-label={title}
     >
       <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-12">
         {/* Section marker + intro */}
         <div className="border-t border-foreground/15 pt-6 flex flex-col md:flex-row md:items-baseline md:justify-between gap-6">
-          <p className="text-code tracking-[0.2em] text-foreground/50">
+          <p className="text-label text-foreground/50">
             {marker}
           </p>
           <div className="md:text-right md:max-w-xl">

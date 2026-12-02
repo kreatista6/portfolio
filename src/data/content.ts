@@ -36,43 +36,43 @@ export const statsBar: Stat[] = [
   { value: 3, suffix: "+", label: "Years Active" },
 ];
 
-export interface FeaturedResearch {
+export type CveSeverity = "Critical" | "High" | "Medium" | "Low" | "Info";
+
+export interface CveEntry {
   cveId: string;
   title: string;
   vulnClass: string;
   program: string;
-  severity: string;
-  cvss: string;
+  severity: CveSeverity;
+  cvss: number | null;
   summary: string;
-  timeline: { label: string; date: string }[];
-  artifactPanel: string[];
+  disclosed: string;
   advisoryUrl: string;
+  writeupUrl?: string;
+  featured: boolean;
 }
 
-export const featuredResearch: FeaturedResearch = {
-  cveId: "CVE-2026-54107",
-  title: "Use-After-Free / Race Condition — Windows Kernel (win32kfull.sys)",
-  vulnClass: "Use-After-Free / Race Condition",
-  program: "Microsoft Security Response Center (MSRC) — Windows Insider Preview Bounty Program",
-  severity: "Critical",
-  cvss: "TBD — confirm exact score from MSRC advisory before publishing",
-  summary:
-    "Identified and responsibly disclosed a use-after-free / race-condition vulnerability in win32kfull.sys, a core Windows kernel-mode GUI subsystem component. Confirmed and awarded under the Microsoft Windows Insider Preview Bounty Program.",
-  timeline: [
-    { label: "Reported", date: "TBD" },
-    { label: "Confirmed by Microsoft", date: "TBD" },
-    { label: "CVE Assigned", date: "CVE-2026-54107" },
-    { label: "Public Writeup", date: "~Aug 13, 2026 (embargoed)" },
-  ],
-  artifactPanel: [
-    "# Technical writeup & PoC embargoed until ~August 13, 2026",
-    "# Check back for full kernel exploit breakdown",
-    "# Vulnerability: win32kfull.sys — Use-After-Free / Race Condition",
-    "# Bounty awarded under MSRC Windows Insider Preview Program",
-    "# CVE-2026-54107",
-  ],
-  advisoryUrl: "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-54107",
-};
+/**
+ * Shown when the Notion database is empty, unreachable, or not configured yet.
+ * Keeps the homepage from rendering an empty achievements block.
+ */
+export const fallbackCves: CveEntry[] = [
+  {
+    cveId: "CVE-2026-54107",
+    title: "Use-After-Free / Race Condition — Windows Kernel (win32kfull.sys)",
+    vulnClass: "Use-After-Free / Race Condition",
+    program:
+      "Microsoft Security Response Center (MSRC) — Windows Insider Preview Bounty Program",
+    severity: "Critical",
+    cvss: null,
+    summary:
+      "Identified and responsibly disclosed a use-after-free / race-condition vulnerability in win32kfull.sys, a core Windows kernel-mode GUI subsystem component. Confirmed and awarded under the Microsoft Windows Insider Preview Bounty Program.",
+    disclosed: "",
+    advisoryUrl:
+      "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-54107",
+    featured: true,
+  },
+];
 
 export interface HallOfFameEntry {
   name: string;
